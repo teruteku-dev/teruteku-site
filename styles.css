@@ -158,6 +158,86 @@ main {
     margin-bottom: 1rem;
 }
 
+/* App Card */
+.app-card {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid #e0e0e0;
+}
+
+.app-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.app-card h3 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.app-card h3 a:hover {
+    color: #3498db;
+}
+
+.app-card p {
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.app-card-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.app-card-links a {
+    color: #3498db;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    background-color: #fff;
+    border-radius: 4px;
+    border: 1px solid #3498db;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-card-links a:hover {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.app-links {
+    margin-top: 2rem;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.app-links h3 {
+    font-size: 1.25rem;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.app-links ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.app-links li {
+    margin-bottom: 0.5rem;
+}
+
+.app-links a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.app-links a:hover {
+    text-decoration: underline;
+}
+
 /* About Section */
 .about {
     background-color: #fff;
