@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="teruteku - PDF Deskew Tool 2 and Windows applications">
+    <title>teruteku - Windows Applications</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .language-selection {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5f5;
+        }
+        .lang-selector {
+            background-color: #fff;
+            padding: 4rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .lang-selector h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+        .lang-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .lang-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            color: #fff;
+            background-color: #2c3e50;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .lang-button:hover {
+            background-color: #34495e;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 768px) {
+            .lang-buttons {
+                flex-direction: column;
+            }
+            .lang-selector {
+                padding: 2rem;
+            }
+            .lang-selector h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <script>
+        // Auto-redirect based on browser language
+        window.addEventListener('DOMContentLoaded', function() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            if (browserLang.startsWith('ja')) {
+                // Uncomment the line below to enable auto-redirect to Japanese
+                // window.location.href = '/ja/index.html';
+            } else {
+                // Uncomment the line below to enable auto-redirect to English
+                // window.location.href = '/en/index.html';
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="language-selection">
+        <div class="lang-selector">
+            <h1>teruteku</h1>
+            <p>Please select your language / 言語を選択してください</p>
+            <div class="lang-buttons">
+                <a href="ja/index.html" class="lang-button">日本語</a>
+                <a href="en/index.html" class="lang-button">English</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
