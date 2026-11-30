@@ -1,0 +1,210 @@
+.deskew-brand {
+    color: var(--color-text, #2c3e50);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.deskew-main {
+    --deskew-text: var(--color-text, #202c46);
+    --deskew-muted: var(--color-text-secondary, #435775);
+    --deskew-link: var(--color-primary-light, #2450a1);
+    --deskew-border: var(--color-border, #d4deee);
+    color: var(--deskew-text);
+}
+
+.deskew-main p {
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.deskew-main a {
+    color: var(--deskew-link);
+    text-underline-offset: .2em;
+}
+
+.deskew-main a:focus-visible,
+.deskew-brand:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.deskew-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    padding-block: clamp(2rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--deskew-border);
+}
+
+.deskew-intro h1,
+.deskew-policy h1 {
+    font-size: clamp(2rem, 5vw, 3.65rem);
+    line-height: 1.14;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.deskew-intro p {
+    max-width: 28rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--deskew-muted);
+}
+
+.deskew-preview img,
+.deskew-demo video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .65rem;
+    border: 1px solid var(--deskew-border);
+}
+
+.deskew-preview figcaption {
+    margin-top: .65rem;
+    color: var(--deskew-muted);
+    font-size: .875rem;
+}
+
+.deskew-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin-top: 1.4rem;
+}
+
+.deskew-actions .deskew-primary {
+    padding: .6rem 1.05rem;
+    border-radius: .45rem;
+    background: #3456b9;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.deskew-actions .deskew-primary:hover {
+    background: #28489f;
+}
+
+.deskew-section {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--deskew-border);
+}
+
+.deskew-section h2,
+.deskew-policy h2 {
+    margin-bottom: .65rem;
+    font-size: 1.5rem;
+}
+
+.deskew-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    list-style: none;
+    margin: 1.1rem 0;
+    padding: 0;
+}
+
+.deskew-features h3 {
+    line-height: 1.45;
+    margin-bottom: .4rem;
+}
+
+.deskew-features p,
+.deskew-note,
+.deskew-demo p {
+    color: var(--deskew-muted);
+}
+
+.deskew-demo {
+    scroll-margin-top: 5rem;
+}
+
+.deskew-demo video {
+    margin-top: 1rem;
+    max-width: 56rem;
+    background: #101934;
+}
+
+.deskew-policy {
+    max-width: 48rem;
+    margin: 1rem auto 2rem;
+}
+
+.deskew-policy h1 {
+    font-size: clamp(1.9rem, 4.6vw, 2.8rem);
+}
+
+.deskew-policy section {
+    margin-top: 1.65rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--deskew-border);
+}
+
+.deskew-policy p + p {
+    margin-top: .75rem;
+}
+
+@media (max-width: 50rem) {
+    .deskew-intro,
+    .deskew-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+.deskew-manual-nav {
+    margin: 1.6rem 0;
+    padding: 1.2rem 1.35rem;
+    border: 1px solid var(--deskew-border);
+    border-radius: .55rem;
+}
+
+.deskew-manual ol,
+.deskew-manual ul {
+    padding-inline-start: 1.5rem;
+}
+
+.deskew-manual li + li {
+    margin-top: .45rem;
+}
+
+.deskew-manual section {
+    scroll-margin-top: 5.5rem;
+}
+
+.deskew-manual figure,
+.deskew-manual section p:not(:first-child) {
+    margin-top: 1rem;
+}
+
+.deskew-manual dt {
+    font-weight: 700;
+}
+
+.deskew-manual dd {
+    margin: .25rem 0 1rem;
+}
+
+.deskew-manual kbd {
+    padding: .08em .3em;
+    border: 1px solid var(--deskew-border);
+    border-radius: .25rem;
+}
+
+@media (max-width: 50rem) {
+    .deskew-site .nav-container {
+        flex-direction: column;
+        height: auto;
+        gap: .35rem;
+        padding: .7rem 1rem;
+    }
+
+    .deskew-site .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: .35rem .8rem;
+    }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PDFの読み込み、資料の検出と枠の編集、傾き補正、ページ配置、PDF保存の手順を説明します。">
+    <title>マニュアル | PDF Deskew &amp; Arrange | teruteku</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../assets/pdf-deskew-arrange/product.css">
+    <link rel="alternate" hreflang="en" href="../../en/pdf-deskew-arrange/manual.html">
+</head>
+<body class="deskew-site">
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a class="deskew-brand" href="../index.html">teruteku</a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">ホーム</a></li>
+                    <li><a href="index.html">詳細</a></li>
+                    <li><a href="manual.html" class="active" aria-current="page">マニュアル</a></li>
+                    <li><a href="privacy-policy.html">プライバシーポリシー</a></li>
+                    <li class="lang-switcher"><a href="../../en/pdf-deskew-arrange/manual.html" lang="en" hreflang="en">English</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="deskew-main">
+        <article class="deskew-policy deskew-manual">
+            <h1>マニュアル</h1>
+            <p>PDFの読み込み、資料の検出と枠の編集、傾き補正、ページ配置、PDF保存の手順を説明します。</p>
+            <nav class="deskew-manual-nav" aria-label="目次">
+                <h2>目次</h2>
+                <ol>
+                    <li><a href="#open">PDFを開く</a></li>
+                    <li><a href="#detect">処理するページをチェックして検出する</a></li>
+                    <li><a href="#crop">切り抜き枠と傾きを調整する</a></li>
+                    <li><a href="#layout">資料と出力ページを並べ替える</a></li>
+                    <li><a href="#save">新しいPDFを保存する</a></li>
+                    <li><a href="#troubleshooting">うまくいかないとき</a></li>
+                </ol>
+            </nav>
+            <section id="open">
+                <h2>1. PDFを開く</h2>
+                <p><strong>Open PDF</strong>（<kbd>Ctrl</kbd> + <kbd>O</kbd>）から、Windows PC上のPDFを開きます。操作画面は英語です。</p>
+                <ul>
+                    <li><strong>Source PDF</strong> は元のページを表示します。ページ行やサムネイルをクリックするとプレビューだけが切り替わります。</li>
+                    <li><strong>Pages &amp; Items</strong> には出力ページと切り抜いた資料が並びます。資料の行を選ぶと、元のページとその資料を含む出力ページを確認できます。</li>
+                    <li><strong>Output Preview</strong> は保存前の出力を表示します。右側のサムネイルで出力ページを切り替えます。</li>
+                </ul>
+            </section>
+
+            <section id="detect">
+                <h2>2. 処理するページをチェックして検出する</h2>
+                <ol>
+                    <li>元のPDFのうち、資料を検出したいページのチェックボックスをオンにします。</li>
+                    <li><strong>Detect in Checked Pages</strong> を押します。複数ページをチェックしてまとめて検出できます。</li>
+                    <li><strong>Detected</strong> が表示されたページは、プレビューで枠を確認します。<strong>No items found</strong> が表示された場合は、次の手順で枠を手動追加できます。</li>
+                    <li>検出をやり直したいページは、<strong>Detected</strong> の <strong>×</strong> を押して、そのページの自動検出結果を取り消します。チェックの状態と手動で追加した枠は維持されます。</li>
+                </ol>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/app-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="Source PDF に元のスキャン、Pages &amp; Items に検出結果、Output Preview に補正後の出力が表示された画面" loading="lazy">
+                    </a>
+                    <figcaption>チェックしたページを検出し、元のPDFと出力プレビューを比較します。内蔵サンプルの画面です。</figcaption>
+                </figure>
+            </section>
+
+            <section id="crop">
+                <h2>3. 切り抜き枠と傾きを調整する</h2>
+                <ul>
+                    <li>既存の枠を選び、辺をドラッグして大きさを変えたり、角をドラッグして形を調整したりします。</li>
+                    <li>四角い枠を追加するには <strong>Add rectangular crop</strong> を選び、元ページ上でドラッグします。</li>
+                    <li>多角形の枠は <strong>Add polygon crop</strong> を選び、輪郭に沿って点を置いてから <strong>Confirm polygon crop</strong> を押します。</li>
+                    <li>選んだ枠を削除するには <strong>Delete selected crop</strong> を押します。元ページのプレビューにフォーカスがあるときは <kbd>Delete</kbd> も使えます。</li>
+                    <li><strong>Pages &amp; Items</strong> では、資料ごとに傾き補正のオン・オフを切り替え、90°単位で回転できます。補正の結果は <strong>Output Preview</strong> で確認します。</li>
+                </ul>
+            </section>
+
+            <section id="layout">
+                <h2>4. 資料と出力ページを並べ替える</h2>
+                <ol>
+                    <li><strong>Pages &amp; Items</strong> で資料の行をドラッグし、同じ出力ページ内、または別の処理済み出力ページに移動します。出力ページの見出しをドラッグすると、ページ順を変更できます。</li>
+                    <li>資料の間にある <strong>Insert page break here</strong> で、そこから後ろの資料を別ページに分けます。隣り合う処理済みページは <strong>Merge with previous page</strong> で結合できます。</li>
+                    <li><strong>Output Preview</strong> の設定で、用紙サイズ、縦横、余白、資料の間隔、中央揃えを調整します。<strong>Stack vertically</strong> は縦並び、<strong>Arrange side by side</strong> は横並びです。元ページの位置を保つ <strong>Keep original positions</strong> は、同じ元ページの資料で使えます。</li>
+                </ol>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/arrange-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/arrange-preview.png" width="1920" height="1080" alt="異なる元ページの資料を横に配置したA4横の出力プレビュー" loading="lazy">
+                    </a>
+                    <figcaption>異なる元ページから切り抜いた資料を、A4横の出力ページに配置した画面です。</figcaption>
+                </figure>
+            </section>
+
+            <section id="save">
+                <h2>5. 新しいPDFを保存する</h2>
+                <ol>
+                    <li>検出や傾き補正の処理が終わったら、出力プレビューで順序と向きを確認します。</li>
+                    <li><strong>Save PDF</strong>（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>）を押し、元のPDFとは別のファイル名を指定します。</li>
+                    <li><strong>Image resolution</strong> は通常 <strong>Auto (source resolution)</strong> のままで使えます。元の解像度が不明な場合は300 DPIで出力されます。必要に応じて200、300、400、600 DPIを指定できます。この設定は処理済みのページに適用されます。</li>
+                </ol>
+                <p>切り抜いた資料は画像として出力されます。アプリにはOCR機能がありません。<strong>Original</strong> のまま出力した元ページは、既存のPDFテキストを保持できます。</p>
+            </section>
+
+            <section id="troubleshooting">
+                <h2>6. うまくいかないとき</h2>
+                <dl>
+                    <dt>検出ボタンが押せない</dt>
+                    <dd>検出したい行のチェックボックスをオンにします。検出中は完了を待ちます。</dd>
+                    <dt>資料が検出されない、または枠が合わない</dt>
+                    <dd>元ページのプレビューを拡大し、切り抜き枠を手動で追加、または調整します。</dd>
+                    <dt>補正したら傾きが悪化した</dt>
+                    <dd>該当資料の傾き補正をオフにし、出力プレビューを確認します。</dd>
+                </dl>
+                <p>解決しない場合は、アプリのバージョン、Windowsのバージョン、再現手順を <a href="https://github.com/teruteku-dev/teruteku-site/issues">GitHub Issues</a> でお知らせください。公開のため、個人情報や機密情報を含むPDFは添付しないでください。</p>
+            </section>
+        </article>
+    </main>
+    <footer><p>&copy; 2026 teruteku</p></footer>
+</body>
+</html>

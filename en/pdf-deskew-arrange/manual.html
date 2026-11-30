@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how to open a PDF, detect and crop items, correct skew, arrange pages, and save a new PDF.">
+    <title>User Guide | PDF Deskew &amp; Arrange | teruteku</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../assets/pdf-deskew-arrange/product.css">
+    <link rel="alternate" hreflang="ja" href="../../ja/pdf-deskew-arrange/manual.html">
+</head>
+<body class="deskew-site">
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a class="deskew-brand" href="../index.html">teruteku</a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="index.html">Details</a></li>
+                    <li><a href="manual.html" class="active" aria-current="page">User Guide</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li class="lang-switcher"><a href="../../ja/pdf-deskew-arrange/manual.html" lang="ja" hreflang="ja">日本語</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="deskew-main">
+        <article class="deskew-policy deskew-manual">
+            <h1>User Guide</h1>
+            <p>Learn how to open a PDF, detect and crop items, correct skew, arrange pages, and save a new PDF.</p>
+            <nav class="deskew-manual-nav" aria-label="On this page">
+                <h2>On this page</h2>
+                <ol>
+                    <li><a href="#open">Open a PDF</a></li>
+                    <li><a href="#detect">Check pages and detect documents</a></li>
+                    <li><a href="#crop">Adjust crops and deskew items</a></li>
+                    <li><a href="#layout">Arrange items and output pages</a></li>
+                    <li><a href="#save">Save a new PDF</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                </ol>
+            </nav>
+            <section id="open">
+                <h2>1. Open a PDF</h2>
+                <p>Choose <strong>Open PDF</strong> (<kbd>Ctrl</kbd> + <kbd>O</kbd>) and open a PDF stored on your Windows PC.</p>
+                <ul>
+                    <li><strong>Source PDF</strong> shows the input pages. Click a page row or thumbnail to preview that page.</li>
+                    <li><strong>Pages &amp; Items</strong> lists the output pages and crops. Select an item to see its source and the output page that contains it.</li>
+                    <li><strong>Output Preview</strong> shows what will be saved. Use the thumbnails on the right to jump between output pages.</li>
+                </ul>
+            </section>
+
+            <section id="detect">
+                <h2>2. Check pages and detect documents</h2>
+                <ol>
+                    <li>Check the box beside each source page you want to process.</li>
+                    <li>Choose <strong>Detect in Checked Pages</strong>. You can detect items on multiple checked pages in one run.</li>
+                    <li>Review the crop outlines on pages marked <strong>Detected</strong>. If a page shows <strong>No items found</strong>, you can add a crop manually.</li>
+                    <li>To redo detection, click the <strong>×</strong> on that page's <strong>Detected</strong> badge. This removes that page's automatic crops and preserves its checkbox state and manually added crops.</li>
+                </ol>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/app-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="The Source PDF, Pages and Items, and Output Preview panes, with a scanned source and corrected output" loading="lazy">
+                    </a>
+                    <figcaption>Source and output side by side after detecting items on checked pages. The screenshot shows the built-in sample.</figcaption>
+                </figure>
+            </section>
+
+            <section id="crop">
+                <h2>3. Adjust crops and deskew items</h2>
+                <ul>
+                    <li>Select an existing outline and drag an edge to resize it, or a corner to change its shape.</li>
+                    <li>Choose <strong>Add rectangular crop</strong> and drag over the area you want to keep.</li>
+                    <li>For an irregular shape, choose <strong>Add polygon crop</strong>, click along the outline, and choose <strong>Confirm polygon crop</strong>.</li>
+                    <li>Use <strong>Delete selected crop</strong> to remove a crop. You can also press <kbd>Delete</kbd> when the source preview has focus.</li>
+                    <li>In <strong>Pages &amp; Items</strong>, you can turn deskew on or off and rotate each item in 90° steps. Check the result in <strong>Output Preview</strong>.</li>
+                </ul>
+            </section>
+
+            <section id="layout">
+                <h2>4. Arrange items and output pages</h2>
+                <ol>
+                    <li>In <strong>Pages &amp; Items</strong>, drag an item to reorder it within the same output page or move it to another processed output page. Drag a page heading to reorder the output pages.</li>
+                    <li>Use <strong>Insert page break here</strong> between items to start a separate output page. Use <strong>Merge with previous page</strong> to combine adjacent processed pages.</li>
+                    <li>Use the controls above <strong>Output Preview</strong> to set paper size, orientation, margin, gap, and centering. You can stack items vertically or arrange them side by side. <strong>Keep original positions</strong> is available for items from the same source page.</li>
+                </ol>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/arrange-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/arrange-preview.png" width="1920" height="1080" alt="A4 landscape output preview with documents from different source pages arranged side by side" loading="lazy">
+                    </a>
+                    <figcaption>Crops from different source pages arranged on an A4 landscape output page.</figcaption>
+                </figure>
+            </section>
+
+            <section id="save">
+                <h2>5. Save a new PDF</h2>
+                <ol>
+                    <li>Wait for detection and deskewing to finish, then review the page order and orientation in the output preview.</li>
+                    <li>Choose <strong>Save PDF</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>) and pick a different filename from the source PDF.</li>
+                    <li>Leave <strong>Image resolution</strong> set to <strong>Auto (source resolution)</strong> to use the input resolution when available and 300 DPI otherwise. You can also choose 200, 300, 400, or 600 DPI for processed pages.</li>
+                </ol>
+                <p>Cropped items are saved as images. The app does not perform OCR. Pages kept as <strong>Original</strong> can retain their existing PDF text.</p>
+            </section>
+
+            <section id="troubleshooting">
+                <h2>6. Troubleshooting</h2>
+                <dl>
+                    <dt>The detection button is unavailable</dt>
+                    <dd>Check the box for at least one source page. If detection is running, wait for it to finish.</dd>
+                    <dt>An item was missed or its crop is incorrect</dt>
+                    <dd>Enlarge the source preview and add a crop manually or adjust an existing outline.</dd>
+                    <dt>Deskewing made an item worse</dt>
+                    <dd>Turn off deskew for that item and review the output preview.</dd>
+                </dl>
+                <p>For help, share the app version, Windows version, and steps to reproduce the issue on <a href="https://github.com/teruteku-dev/teruteku-site/issues">GitHub Issues</a>. Please leave personal or confidential PDFs out of public issues.</p>
+            </section>
+        </article>
+    </main>
+    <footer><p>&copy; 2026 teruteku</p></footer>
+</body>
+</html>
