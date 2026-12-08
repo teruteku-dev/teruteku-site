@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Crop, straighten, and arrange scanned documents in a new PDF on Windows.">
+    <meta name="description" content="Auto-crop, straighten, and arrange scanned PDF pages in one workspace on Windows.">
     <title>PDF Deskew &amp; Arrange | teruteku</title>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../assets/pdf-deskew-arrange/product.css">
@@ -28,41 +28,54 @@
         <section class="deskew-intro">
             <div>
                 <h1>PDF Deskew &amp; Arrange</h1>
-                <p>Crop, straighten, and arrange scanned documents in a new PDF on Windows.</p>
+                <p>Open or drop a scanned PDF to automatically detect, crop, straighten, and arrange pages in a single Windows workspace.</p>
                 <div class="deskew-actions">
                     <a class="deskew-primary" href="manual.html">User Guide</a>
-                    <a href="#demo">Watch the demo</a>
+                    <a href="#screenshots">Screenshots</a>
                     <a href="https://apps.microsoft.com/detail/9NTS2V5FJCNT">Microsoft Store product page</a>
                 </div>
             </div>
             <figure class="deskew-preview">
-                <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="App window with a skewed scan on the left and the corrected output preview on the right">
-                <figcaption>The source PDF and corrected output preview, shown with the built-in sample.</figcaption>
+                <a href="../../assets/pdf-deskew-arrange/app-preview.png">
+                    <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="Single-screen PDF Deskew &amp; Arrange workspace showing automatically deskewed receipts on the output canvas and the source scan preview card">
+                </a>
+                <figcaption>Automatically detected and deskewed items in one workspace, with the source scan preview in the lower-left card. Shown with the built-in sample.</figcaption>
             </figure>
         </section>
 
         <section class="deskew-section">
             <h2>What you can do</h2>
             <ul class="deskew-features">
-                <li><h3>Detect and straighten scanned items</h3><p>Detect documents on checked pages, then adjust the crop and deskew settings for each item.</p></li>
-                <li><h3>Arrange items with a live preview</h3><p>Compare the source with the output while changing paper size, orientation, margins, and item order.</p></li>
-                <li><h3>Keep original pages in the output</h3><p>Leave unprocessed pages intact and save processed items as images in a new PDF.</p></li>
+                <li><h3>Automatic scan detection and deskew</h3><p>Open or drag and drop a PDF to automatically separate scanned pages from digital pages, crop out scanner borders, and straighten skewed items.</p></li>
+                <li><h3>Edit crops and arrange right on the canvas</h3><p>Fine-tune crop rectangles in Edit Crops, drag to move or resize items on the output canvas with snap guides, or adjust paper size, margins, and spacing in Layout.</p></li>
+                <li><h3>Keep original digital pages intact</h3><p>Digital and unprocessed pages stay as original PDF pages with selectable text preserved, while corrected items are saved cleanly in a new PDF.</p></li>
             </ul>
-            <p class="deskew-note">Document processing takes place on your Windows PC. The app does not perform OCR.</p>
+            <p class="deskew-note">All document processing runs locally on your Windows PC. No account or cloud upload is required. The app does not perform OCR.</p>
         </section>
 
-        <section class="deskew-section deskew-demo" id="demo">
-            <h2>Demo</h2>
-            <p>See detection, deskewing, layout, and PDF export in about 25 seconds.</p>
-            <video controls playsinline preload="none" poster="../../assets/pdf-deskew-arrange/demo-thumbnail.png" width="1920" height="1080" aria-label="Demo">
-                <source src="../../assets/pdf-deskew-arrange/demo.mp4" type="video/mp4">
-                <a href="../../assets/pdf-deskew-arrange/demo.mp4">Open the MP4</a>
-            </video>
+        <section class="deskew-section" id="screenshots">
+            <h2>Inside the workspace</h2>
+            <p>Review crop boundaries, adjust page layout, and preserve original PDF pages side by side.</p>
+            <div class="deskew-gallery">
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/edit-crops-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/edit-crops-preview.png" width="1920" height="1080" alt="Edit Crops view showing rotated rectangular crop outlines with corner and edge resize handles on the scanned source page" loading="lazy">
+                    </a>
+                    <figcaption>Edit Crops: inspect, resize, rotate, or add rectangular crop boundaries directly on the source scan.</figcaption>
+                </figure>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/arrange-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/arrange-preview.png" width="1920" height="1080" alt="Layout panel open on the output canvas arranging two deskewed receipts side by side on an A4 landscape page" loading="lazy">
+                    </a>
+                    <figcaption>Layout &amp; direct canvas controls: arrange items on A4 landscape or drag to position and resize freely.</figcaption>
+                </figure>
+            </div>
         </section>
 
-        <nav class="deskew-actions" aria-label="Support">
+        <nav class="deskew-actions" aria-label="Support and open-source notices">
             <a href="privacy-policy.html">Privacy Policy</a>
             <a href="https://github.com/teruteku-dev/teruteku-site/issues">Support</a>
+            <a href="https://github.com/teruteku-dev/teruteku-site/releases/tag/pdf-deskew-arrange-0.1.0">Qt / PySide6 LGPLv3 Files</a>
         </nav>
     </main>
     <footer><p>&copy; 2026 teruteku</p></footer>

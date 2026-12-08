@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="スキャンしたPDFの資料を切り抜き、傾きを補正して、新しいPDFに配置するWindowsアプリです。">
+    <meta name="description" content="スキャンしたPDFを自動で切り抜き・傾き補正し、1画面で整えて新しいPDFに保存できるWindowsアプリです。">
     <title>PDF Deskew &amp; Arrange | teruteku</title>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../assets/pdf-deskew-arrange/product.css">
@@ -28,41 +28,54 @@
         <section class="deskew-intro">
             <div>
                 <h1>PDF Deskew &amp; Arrange</h1>
-                <p>スキャンしたPDFの資料を切り抜き、傾きを補正して、新しいPDFに配置するWindowsアプリです。</p>
+                <p>PDFを開くかドラッグ＆ドロップするだけで、スキャン資料を自動で切り抜き・傾き補正し、1画面で配置を整えて新しいPDFに保存できるWindowsアプリです。</p>
                 <div class="deskew-actions">
                     <a class="deskew-primary" href="manual.html">マニュアル</a>
-                    <a href="#demo">デモ動画を見る</a>
+                    <a href="#screenshots">画面イメージ</a>
                     <a href="https://apps.microsoft.com/detail/9NTS2V5FJCNT">Microsoft Store の製品ページ</a>
                 </div>
             </div>
             <figure class="deskew-preview">
-                <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="左に傾いた資料を含む元のPDF、右に補正後の出力プレビューが並んだアプリ画面">
-                <figcaption>元のPDFと補正後の出力プレビュー。内蔵サンプルを使用しています。</figcaption>
+                <a href="../../assets/pdf-deskew-arrange/app-preview.png">
+                    <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="自動検出・傾き補正された資料と左下の元スキャン小窓を表示する1画面ワークスペース">
+                </a>
+                <figcaption>PDFを開くだけで自動仕分け・傾き補正。左下の元スキャン小窓で切り抜き範囲もひと目で確認できます（内蔵サンプル）。</figcaption>
             </figure>
         </section>
 
         <section class="deskew-section">
             <h2>できること</h2>
             <ul class="deskew-features">
-                <li><h3>資料を検出して傾きを補正</h3><p>チェックしたページから資料を検出し、切り抜き枠と傾きを資料ごとに調整できます。</p></li>
-                <li><h3>出力を確認しながら配置</h3><p>元のPDFと出力プレビューを並べて、用紙サイズ、縦横、余白、資料の順序を調整できます。</p></li>
-                <li><h3>元のページを残して保存</h3><p>処理しないページは元のPDFページのまま残せます。処理した資料は画像として新しいPDFに保存します。</p></li>
+                <li><h3>スキャン資料の自動仕分け・傾き補正</h3><p>PDFを開く／ドロップすると、デジタルページとスキャンページを自動で判別し、黒枠の除去・資料の切り抜き・傾き補正を実行します。</p></li>
+                <li><h3>1画面で切り抜き修正と自由配置</h3><p>Edit Cropsで元スキャン上の枠を直感的に調整でき、出力キャンバス上でドラッグ移動・角リサイズ（スナップガイド対応）や用紙レイアウト設定を行えます。</p></li>
+                <li><h3>元のデジタルページをそのまま保持</h3><p>デジタルページや補正不要のページはテキストを保持した原本のまま残し、補正済みページと一緒に新しいPDFとして保存できます。</p></li>
             </ul>
-            <p class="deskew-note">文書の処理はWindows PC内で行います。操作画面は英語です。OCR機能はありません。</p>
+            <p class="deskew-note">文書の処理はすべてWindows PC内で完結します。アカウント登録やクラウドへのアップロードは不要です。操作画面は英語です。OCR機能はありません。</p>
         </section>
 
-        <section class="deskew-section deskew-demo" id="demo">
-            <h2>操作デモ</h2>
-            <p>検出、傾き補正、配置、保存の手順を約25秒で紹介します。動画内の文字は英語です。</p>
-            <video controls playsinline preload="none" poster="../../assets/pdf-deskew-arrange/demo-thumbnail.png" width="1920" height="1080" aria-label="操作デモ">
-                <source src="../../assets/pdf-deskew-arrange/demo.mp4" type="video/mp4">
-                <a href="../../assets/pdf-deskew-arrange/demo.mp4">MP4 を開く</a>
-            </video>
+        <section class="deskew-section" id="screenshots">
+            <h2>画面イメージ</h2>
+            <p>切り抜き枠の微調整から、用紙サイズ・余白の調整、原本ページの保持まで1つの画面で完結します。</p>
+            <div class="deskew-gallery">
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/edit-crops-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/edit-crops-preview.png" width="1920" height="1080" alt="Edit Crops画面で元スキャン上の回転長方形枠を角や辺のハンドルで調整している様子" loading="lazy">
+                    </a>
+                    <figcaption>Edit Crops：元スキャン画像上で切り抜き枠の確認・リサイズ・手動追加ができます。</figcaption>
+                </figure>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/arrange-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/arrange-preview.png" width="1920" height="1080" alt="Layoutパネルを開き、A4横の用紙に傾き補正済みの2つの資料を横並びに配置した画面" loading="lazy">
+                    </a>
+                    <figcaption>Layoutパネル＆キャンバス直接操作：A4横・横並びなどの一括配置も、ドラッグでの自由配置も可能です。</figcaption>
+                </figure>
+            </div>
         </section>
 
-        <nav class="deskew-actions" aria-label="お問い合わせ">
+        <nav class="deskew-actions" aria-label="お問い合わせ・オープンソース表記">
             <a href="privacy-policy.html">プライバシーポリシー</a>
             <a href="https://github.com/teruteku-dev/teruteku-site/issues">お問い合わせ</a>
+            <a href="https://github.com/teruteku-dev/teruteku-site/releases/tag/pdf-deskew-arrange-0.1.0">Qt / PySide6 LGPLv3 配布資料</a>
         </nav>
     </main>
     <footer><p>&copy; 2026 teruteku</p></footer>

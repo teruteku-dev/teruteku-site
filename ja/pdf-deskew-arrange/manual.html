@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PDFの読み込み、資料の検出と枠の編集、傾き補正、ページ配置、PDF保存の手順を説明します。">
+    <meta name="description" content="PDFを開く・自動解析の確認・切り抜き枠の編集・傾き補正・キャンバス上での配置・PDF保存の手順を説明します。">
     <title>マニュアル | PDF Deskew &amp; Arrange | teruteku</title>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../assets/pdf-deskew-arrange/product.css">
@@ -27,91 +27,116 @@
     <main class="deskew-main">
         <article class="deskew-policy deskew-manual">
             <h1>マニュアル</h1>
-            <p>PDFの読み込み、資料の検出と枠の編集、傾き補正、ページ配置、PDF保存の手順を説明します。</p>
+            <p>PDFを開く／ドロップしてから、自動仕分けの確認、切り抜き枠の編集、キャンバス上での配置、新しいPDFの保存までの手順を説明します。アプリの操作画面は英語です。</p>
             <nav class="deskew-manual-nav" aria-label="目次">
                 <h2>目次</h2>
                 <ol>
-                    <li><a href="#open">PDFを開く</a></li>
-                    <li><a href="#detect">処理するページをチェックして検出する</a></li>
-                    <li><a href="#crop">切り抜き枠と傾きを調整する</a></li>
-                    <li><a href="#layout">資料と出力ページを並べ替える</a></li>
+                    <li><a href="#open">PDFを開く（ドラッグ＆ドロップ対応）</a></li>
+                    <li><a href="#review">自動仕分けの結果を確認する</a></li>
+                    <li><a href="#crop">切り抜き枠・傾き・回転を調整する</a></li>
+                    <li><a href="#layout">資料と出力ページを配置・整理する</a></li>
                     <li><a href="#save">新しいPDFを保存する</a></li>
-                    <li><a href="#troubleshooting">うまくいかないとき</a></li>
+                    <li><a href="#troubleshooting">うまくいかないとき・オープンソース表記</a></li>
                 </ol>
             </nav>
-            <section id="open">
-                <h2>1. PDFを開く</h2>
-                <p><strong>Open PDF</strong>（<kbd>Ctrl</kbd> + <kbd>O</kbd>）から、Windows PC上のPDFを開きます。操作画面は英語です。</p>
-                <ul>
-                    <li><strong>Source PDF</strong> は元のページを表示します。ページ行やサムネイルをクリックするとプレビューだけが切り替わります。</li>
-                    <li><strong>Pages &amp; Items</strong> には出力ページと切り抜いた資料が並びます。資料の行を選ぶと、元のページとその資料を含む出力ページを確認できます。</li>
-                    <li><strong>Output Preview</strong> は保存前の出力を表示します。右側のサムネイルで出力ページを切り替えます。</li>
-                </ul>
-            </section>
 
-            <section id="detect">
-                <h2>2. 処理するページをチェックして検出する</h2>
-                <ol>
-                    <li>元のPDFのうち、資料を検出したいページのチェックボックスをオンにします。</li>
-                    <li><strong>Detect in Checked Pages</strong> を押します。複数ページをチェックしてまとめて検出できます。</li>
-                    <li><strong>Detected</strong> が表示されたページは、プレビューで枠を確認します。<strong>No items found</strong> が表示された場合は、次の手順で枠を手動追加できます。</li>
-                    <li>検出をやり直したいページは、<strong>Detected</strong> の <strong>×</strong> を押して、そのページの自動検出結果を取り消します。チェックの状態と手動で追加した枠は維持されます。</li>
-                </ol>
+            <section id="open">
+                <h2>1. PDFを開く（ドラッグ＆ドロップ対応）</h2>
+                <p><strong>Open PDF</strong>（<kbd>Ctrl</kbd> + <kbd>O</kbd>）からファイルを選ぶか、Windows上のPDFファイルをアプリウィンドウへ直接ドラッグ＆ドロップして開きます。</p>
+                <ul>
+                    <li>PDFを開くとすぐにバックグラウンドで全ページの自動解析が始まります（表示中のページを優先）。必要に応じて <strong>Stop</strong> で中断できます。</li>
+                    <li>左側の <strong>Pages</strong> 一覧に出力ページが順番に表示され、状態バッジ（<strong>Original</strong>、<strong>1 item</strong> / <strong>N items</strong>、<strong>Needs review</strong> など）を確認できます。</li>
+                    <li>中央のメインキャンバスに出力プレビュー（枠編集中は元スキャン画面）が表示されます。拡大・縮小は <kbd>Ctrl</kbd> + マウスホイール、または右上のズームボタンで行います。</li>
+                    <li>左下の <strong>Source</strong> 小窓には、現在表示中のページに対応する元スキャンと検出枠が表示されます。クリックするとすぐに <strong>Edit Crops</strong> 画面へ切り替わり、右上の矢印で折りたたむこともできます。</li>
+                </ul>
                 <figure class="deskew-preview">
                     <a href="../../assets/pdf-deskew-arrange/app-preview.png">
-                        <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="Source PDF に元のスキャン、Pages &amp; Items に検出結果、Output Preview に補正後の出力が表示された画面" loading="lazy">
+                        <img src="../../assets/pdf-deskew-arrange/app-preview.png" width="1920" height="1080" alt="左にページ一覧と元スキャン小窓、中央に傾き補正済みの出力プレビューを表示する1画面ワークスペース" loading="lazy">
                     </a>
-                    <figcaption>チェックしたページを検出し、元のPDFと出力プレビューを比較します。内蔵サンプルの画面です。</figcaption>
+                    <figcaption>内蔵サンプルPDFを開いて自動検出・傾き補正が完了した1画面ワークスペース。</figcaption>
                 </figure>
             </section>
 
-            <section id="crop">
-                <h2>3. 切り抜き枠と傾きを調整する</h2>
+            <section id="review">
+                <h2>2. 自動仕分けの結果を確認する</h2>
                 <ul>
-                    <li>既存の枠を選び、辺をドラッグして大きさを変えたり、角をドラッグして形を調整したりします。</li>
-                    <li>四角い枠を追加するには <strong>Add rectangular crop</strong> を選び、元ページ上でドラッグします。</li>
-                    <li>多角形の枠は <strong>Add polygon crop</strong> を選び、輪郭に沿って点を置いてから <strong>Confirm polygon crop</strong> を押します。</li>
-                    <li>選んだ枠を削除するには <strong>Delete selected crop</strong> を押します。元ページのプレビューにフォーカスがあるときは <kbd>Delete</kbd> も使えます。</li>
-                    <li><strong>Pages &amp; Items</strong> では、資料ごとに傾き補正のオン・オフを切り替え、90°単位で回転できます。補正の結果は <strong>Output Preview</strong> で確認します。</li>
+                    <li>デジタルテキスト主体のページ、白紙、黒枠や傾きのない綺麗なスキャンページは自動的に <strong>Original</strong>（原本維持）となり、不要な画像化を避けて既存テキストを保持します。</li>
+                    <li>黒枠や傾きがあるスキャン、複数のレシート・伝票を含むページは自動で切り抜きと傾き補正が行われます。</li>
+                    <li><strong>Original</strong> のまま残ったページを補正したい場合は <strong>Process This Page</strong>（自動検出を実行）または <strong>Add Crop</strong>（手動で枠を追加）を押します。</li>
+                    <li>処理済みページを元のPDFページへ戻したい場合は、いつでも <strong>Use Original</strong> を押せます。</li>
+                    <li><strong>Needs review</strong> バッジが付いたページは、検出枠の外側に残っている内容がある可能性があります。左下の元スキャン小窓または <strong>Edit Crops</strong> で確認してください。</li>
+                </ul>
+            </section>
+
+            <section id="crop">
+                <h2>3. 切り抜き枠・傾き・回転を調整する</h2>
+                <p><strong>Edit Crops</strong>（または左下の元スキャン小窓）をクリックすると、中央キャンバスが元スキャンの枠編集モードに切り替わります。</p>
+                <ul>
+                    <li>枠の辺や角のハンドルをドラッグすると、長方形を保ったまま切り抜き範囲を微調整できます。</li>
+                    <li><strong>+ Add Crop</strong> を選んで元スキャン上をドラッグすると、新しい矩形の切り抜き枠を手動追加できます。</li>
+                    <li>選択中の枠を削除するには <strong>Delete</strong> を押します。元スキャンの向きを変えたい場合は左端の回転ボタンで90°ずつ回転できます。</li>
+                    <li>調整が終わったら <strong>Done</strong> を押すと、変更を反映した出力プレビューへ戻ります。</li>
+                </ul>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/edit-crops-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/edit-crops-preview.png" width="1920" height="1080" alt="Edit Crops画面で元スキャン上の回転長方形枠を角や辺のハンドルで編集している様子" loading="lazy">
+                    </a>
+                    <figcaption>Edit Crops画面で、元スキャン上の検出枠を直接調整できます。</figcaption>
+                </figure>
+                <p>出力プレビュー上で資料をクリックすると、上部のアイテムバーに操作ボタンが表示されます。</p>
+                <ul>
+                    <li><strong>Deskew: On / Off</strong>：選択した資料の傾き補正をオン・オフします。</li>
+                    <li><strong>Rotate 90°</strong>：選択した資料を90°単位で回転します。</li>
+                    <li><strong>Move to New Page</strong>：複数資料があるページから、その資料だけを新しい出力ページへ分けます。</li>
+                    <li><strong>Edit Crop</strong> / <strong>Delete</strong>：その資料の枠編集へ移動、または資料を削除します。</li>
                 </ul>
             </section>
 
             <section id="layout">
-                <h2>4. 資料と出力ページを並べ替える</h2>
-                <ol>
-                    <li><strong>Pages &amp; Items</strong> で資料の行をドラッグし、同じ出力ページ内、または別の処理済み出力ページに移動します。出力ページの見出しをドラッグすると、ページ順を変更できます。</li>
-                    <li>資料の間にある <strong>Insert page break here</strong> で、そこから後ろの資料を別ページに分けます。隣り合う処理済みページは <strong>Merge with previous page</strong> で結合できます。</li>
-                    <li><strong>Output Preview</strong> の設定で、用紙サイズ、縦横、余白、資料の間隔、中央揃えを調整します。<strong>Stack vertically</strong> は縦並び、<strong>Arrange side by side</strong> は横並びです。元ページの位置を保つ <strong>Keep original positions</strong> は、同じ元ページの資料で使えます。</li>
-                </ol>
+                <h2>4. 資料と出力ページを配置・整理する</h2>
+                <ul>
+                    <li><strong>キャンバス上の直接操作</strong>：出力キャンバス上で資料をドラッグして位置を移動したり、四隅のハンドルをドラッグして縦横比を保ったままリサイズしたりできます。スマートスナップガイドで位置揃えを補助し、<kbd>Alt</kbd> キーを押しながらドラッグすると一時的にスナップを無効化できます。自動配置に戻すには <strong>Reset Layout</strong> を押します。</li>
+                    <li><strong>Layout パネル</strong>：<strong>Layout ▾</strong> を開くと、用紙サイズ（A4、Letter など）、縦横、配置方法（<strong>Keep original positions</strong>／<strong>Stack vertically</strong>／<strong>Pack horizontally</strong>）、中央揃え、余白（<strong>Margin</strong>）、資料間隔（<strong>Gap</strong>）、<strong>Split 1 per page</strong>（1資料ずつ別ページへ分割）を調整できます。</li>
+                    <li><strong>ページ一覧での整理</strong>：複数資料があるページでは資料間の <strong>Split here</strong> で別ページへ分割でき、隣り合う処理済みページ同士の結合ボタンで1ページにまとめられます。また、左一覧のドラッグ＆ドロップで資料の別ページ移動やページ順の入れ替えも行えます。</li>
+                </ul>
                 <figure class="deskew-preview">
                     <a href="../../assets/pdf-deskew-arrange/arrange-preview.png">
-                        <img src="../../assets/pdf-deskew-arrange/arrange-preview.png" width="1920" height="1080" alt="異なる元ページの資料を横に配置したA4横の出力プレビュー" loading="lazy">
+                        <img src="../../assets/pdf-deskew-arrange/arrange-preview.png" width="1920" height="1080" alt="Layoutパネルを開き、A4横の用紙に傾き補正済みの2つの資料を横並びで配置した画面" loading="lazy">
                     </a>
-                    <figcaption>異なる元ページから切り抜いた資料を、A4横の出力ページに配置した画面です。</figcaption>
+                    <figcaption>LayoutパネルでA4横・横並びに設定した出力プレビュー。</figcaption>
                 </figure>
             </section>
 
             <section id="save">
                 <h2>5. 新しいPDFを保存する</h2>
                 <ol>
-                    <li>検出や傾き補正の処理が終わったら、出力プレビューで順序と向きを確認します。</li>
-                    <li><strong>Save PDF</strong>（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>）を押し、元のPDFとは別のファイル名を指定します。</li>
-                    <li><strong>Image resolution</strong> は通常 <strong>Auto (source resolution)</strong> のままで使えます。元の解像度が不明な場合は300 DPIで出力されます。必要に応じて200、300、400、600 DPIを指定できます。この設定は処理済みのページに適用されます。</li>
+                    <li>出力プレビューでページ順や向きを確認し、<strong>Save PDF</strong>（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>）を押します。</li>
+                    <li>元のPDFとは別のファイル名を指定して保存先を選びます。</li>
+                    <li><strong>Image resolution</strong> は通常 <strong>Auto (source resolution)</strong> のままで元のスキャン解像度を維持できます（取得できない場合は300 DPI）。必要に応じて200、300、400、600 DPIも指定できます。</li>
                 </ol>
-                <p>切り抜いた資料は画像として出力されます。アプリにはOCR機能がありません。<strong>Original</strong> のまま出力した元ページは、既存のPDFテキストを保持できます。</p>
+                <p>切り抜いて補正した資料は画像として出力されます（OCR機能はありません）。<strong>Original</strong> のまま出力したページは既存のPDFテキストを保持します。</p>
+                <figure class="deskew-preview">
+                    <a href="../../assets/pdf-deskew-arrange/original-page-preview.png">
+                        <img src="../../assets/pdf-deskew-arrange/original-page-preview.png" width="1920" height="1080" alt="デジタルページがOriginalのままテキストを保持して表示されている画面" loading="lazy">
+                    </a>
+                    <figcaption>デジタルページはOriginalのまま残り、選択可能なテキストを保持して保存されます。</figcaption>
+                </figure>
             </section>
 
             <section id="troubleshooting">
-                <h2>6. うまくいかないとき</h2>
+                <h2>6. うまくいかないとき・オープンソース表記</h2>
                 <dl>
-                    <dt>検出ボタンが押せない</dt>
-                    <dd>検出したい行のチェックボックスをオンにします。検出中は完了を待ちます。</dd>
-                    <dt>資料が検出されない、または枠が合わない</dt>
-                    <dd>元ページのプレビューを拡大し、切り抜き枠を手動で追加、または調整します。</dd>
-                    <dt>補正したら傾きが悪化した</dt>
-                    <dd>該当資料の傾き補正をオフにし、出力プレビューを確認します。</dd>
+                    <dt>スキャンページが Original のまま処理されない</dt>
+                    <dd>そのページを選んで <strong>Process This Page</strong> を押して自動検出を実行するか、<strong>Add Crop</strong> で手動で枠を追加してください。</dd>
+                    <dt>補正が不要なページまで処理されてしまった</dt>
+                    <dd>そのページを選んで <strong>Use Original</strong> を押すと、元のPDFページへ戻せます。</dd>
+                    <dt>資料が検出されない、または切り抜き枠がずれている</dt>
+                    <dd><strong>Edit Crops</strong>（または左下の元スキャン小窓）を開き、枠のハンドルを調整するか <strong>+ Add Crop</strong> で枠を追加してください。</dd>
+                    <dt>傾き補正でかえって傾いた</dt>
+                    <dd>出力キャンバスで該当資料をクリックし、<strong>Deskew: On</strong> を <strong>Deskew: Off</strong> に切り替えてください。</dd>
                 </dl>
                 <p>解決しない場合は、アプリのバージョン、Windowsのバージョン、再現手順を <a href="https://github.com/teruteku-dev/teruteku-site/issues">GitHub Issues</a> でお知らせください。公開のため、個人情報や機密情報を含むPDFは添付しないでください。</p>
+                <p>第三者ライセンス表記はアプリ右下の <strong>?</strong> ボタンからオフラインで確認できます。Qt / PySide6（LGPLv3）に対応するソースアーカイブと差し替え用Windows x64ビルドは <a href="https://github.com/teruteku-dev/teruteku-site/releases/tag/pdf-deskew-arrange-0.1.0">GitHub Releases</a> で公開しています。</p>
             </section>
         </article>
     </main>
